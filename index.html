@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>要不要考研 — 决策计算器</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ══════════════════════════════
+     HERO
+══════════════════════════════ -->
+<header class="hero">
+  <div class="hero-eyebrow">DECISION CALCULATOR · 2025</div>
+  <h1 class="hero-title">要不要<br><em>考研</em></h1>
+  <p class="hero-desc">18 道题 · 6 个维度 · 数据驱动决策<br>填完全部问题，获取你的专属分析报告</p>
+  <div class="hero-scroll-hint">↓ 开始作答</div>
+</header>
+
+<!-- ══════════════════════════════
+     FORM
+══════════════════════════════ -->
+<main class="form-wrap" id="formWrap">
+  <form id="kaoyanForm" novalidate>
+
+    <!-- ── 维度 A ── -->
+    <section class="dim-section" data-dim="A">
+      <div class="dim-header">
+        <span class="dim-tag">A</span>
+        <div>
+          <h2 class="dim-title">学术动力</h2>
+          <p class="dim-sub">你对知识和研究本身的热情</p>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <p class="q-text"><span class="q-num">01</span>你是否经常主动阅读专业书籍/论文，即使没有考试压力？</p>
+        <div class="options" data-name="A1">
+          <button type="button" class="opt" data-val="1">完全不会</button>
+          <button type="button" class="opt" data-val="2">偶尔</button>
+          <button type="button" class="opt" data-val="3">有时</button>
+          <button type="button" class="opt" data-val="4">经常</button>
+          <button type="button" class="opt" data-val="5">非常频繁</button>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <p class="q-text"><span class="q-num">02</span>你对某个细分领域有深入研究的强烈兴趣吗？</p>
+        <div class="options" data-name="A2">
+          <button type="button" class="opt" data-val="1">没有</button>
+          <button type="button" class="opt" data-val="2">模糊</button>
+          <button type="button" class="opt" data-val="3">有一些</button>
+          <button type="button" class="opt" data-val="4">比较明确</button>
+          <button type="button" class="opt" data-val="5">非常强烈</button>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <p class="q-text"><span class="q-num">03</span>本科学习中，你更喜欢深度理解原理，而非只为应付考试？</p>
+        <div class="options" data-name="A3">
+          <button type="button" class="opt" data-val="1">应付为主</button>
+          <button type="button" class="opt" data-val="2">偏应付</button>
+          <button type="button" class="opt" data-val="3">各半</button>
+          <button type="button" class="opt" data-val="4">偏理解</button>
+          <button type="button" class="opt" data-val="5">深度理解</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 维度 B ── -->
+    <section class="dim-section" data-dim="B">
+      <div class="dim-header">
+        <span class="dim-tag">B</span>
+        <div>
+          <h2 class="dim-title">职业规划</h2>
+          <p class="dim-sub">考研对你目标路径的必要程度</p>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <p class="q-text"><span class="q-num">04</span>你想进入的行业/岗位，是否明确要求或偏好研究生学历？</p>
+        <div class="options" data-name="B1">
+          <button type="button" class="opt" data-val="1">完全不需要</button>
+          <button type="button" class="opt" data-val="2">基本不需要</button>
+          <button type="button" class="opt" data-val="3">有点帮助</button>
+          <button type="button" class="opt" data-val="4">明显加分</button>
+          <button type="button" class="opt" data-val="5">硬性要求</button>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <p class="q-text"><span class="q-num">05</span>不考研的话，你是否已有清晰可行的就业方向？<span class="q-note">（反向题）</span></p>
+        <div class="options" data-name="B2" data-reverse="true">
+          <button type="button" class="opt" data-val="1">完全没有</button>
+          <button type="button" class="opt" data-val="2">比较模糊</button>
+          <button type="button" class="opt" data-val="3">有些方向</button>
+          <button type="button" class="opt" data-val="4">比较清晰</button>
+          <button type="button" class="opt" data-val="5">非常清晰</button>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <p class="q-text"><span class="q-num">06</span>你是否有意向从事科研、学术或高校教职类工作？</p>
+        <div class="options" data-name="B3">
+          <button type="button" class="opt" data-val="1">完全没有</button>
+          <button type="button" class="opt" data-val="2">基本没有</button>
+          <button type="button" class="opt" data-val="3">偶尔考虑</button>
+          <button type="button" class="opt" data-val="4">有意向</button>
+          <button type="button" class="opt" data-val="5">强烈意向</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 维度 C ── -->
+    <section class="dim-section" data-dim="C">
+      <div class="dim-header">
+        <span class="dim-tag">C</span>
+        <div>
+          <h2 class="dim-title">心理准备</h2>
+          <p class="dim-sub">你承受高强度备考压力的能力</p>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <p class="q-text"><span class="q-num">07</span>你能接受 1–2 年高强度备考生活（减少娱乐/社交）吗？</p>
+        <div class="options" data-name="C1">
+          <button type="button" class="opt" data-val="1">完全无法</button>
+          <button type="button" class="opt" data-val="2">很难接受</button>
+          <button type="button" class="opt" data-val="3">勉强接受</button>
+          <button type="button" class="opt" data-val="4">基本接受</button>
+          <button type="button" class="opt" data-val="5">完全接受</button>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <p class="q-text"><span class="q-num">08</span>遭遇挫折（模考失利/压力骤增）时，你能快速调整状态吗？</p>
+        <div class="options" data-name="C2">
+          <button type="button" class="opt" data-val="1">很难调整</button>
+          <button type="button" class="opt" data-val="2">调整较慢</button>
+          <button type="button" class="opt" data-val="3">一般</button>
+          <button type="button" class="opt" data-val="4">较快恢复</button>
+          <button type="button" class="opt" data-val="5">很快调整</button>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <p class="q-text"><span class="q-num">09</span>你容易因外部压力（家人期望、同学比较）而动摇目标？<span class="q-note">（反向题）</span></p>
+        <div class="options" data-name="C3" data-reverse="true">
+          <button type="button" class="opt" data-val="1">从不动摇</button>
+          <button type="button" class="opt" data-val="2">很少动摇</button>
+          <button type="button" class="opt" data-val="3">偶尔动摇</button>
+          <button type="button" class="opt" data-val="4">经常动摇</button>
+          <button type="button" class="opt" data-val="5">极易动摇</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 维度 D ── -->
+    <section class="dim-section" data-dim="D">
+      <div class="dim-header">
+        <span class="dim-tag">D</span>
+        <div>
+          <h2 class="dim-title">现实条件</h2>
+          <p class="dim-sub">经济、时间与学业基础的支撑</p>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <p class="q-text"><span class="q-num">10</span>家庭能够支持你 2–3 年备考+读研的费用吗？</p>
+        <div class="options" data-name="D1">
+          <button type="button" class="opt" data-val="1">完全无法</button>
+          <button type="button" class="opt" data-val="2">勉强支撑</button>
+          <button type="button" class="opt" data-val="3">基本可以</button>
+          <button type="button" class="opt" data-val="4">比较充裕</button>
+          <button type="button" class="opt" data-val="5">完全没问题</button>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <p class="q-text"><span class="q-num">11</span>你的本科成绩/专业基础，在目标院校具备竞争力吗？</p>
+        <div class="options" data-name="D2">
+          <button type="button" class="opt" data-val="1">差距很大</button>
+          <button type="button" class="opt" data-val="2">有差距</button>
+          <button type="button" class="opt" data-val="3">基本相当</button>
+          <button type="button" class="opt" data-val="4">略有优势</button>
+          <button type="button" class="opt" data-val="5">明显优势</button>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <p class="q-text"><span class="q-num">12</span>你距离考试还有充足备考时间（6 个月以上）吗？</p>
+        <div class="options" data-name="D3">
+          <button type="button" class="opt" data-val="1">不足 2 个月</button>
+          <button type="button" class="opt" data-val="2">2–4 个月</button>
+          <button type="button" class="opt" data-val="3">4–6 个月</button>
+          <button type="button" class="opt" data-val="4">6–9 个月</button>
+          <button type="button" class="opt" data-val="5">1 年以上</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 维度 E ── -->
+    <section class="dim-section" data-dim="E">
+      <div class="dim-header">
+        <span class="dim-tag">E</span>
+        <div>
+          <h2 class="dim-title">替代方案</h2>
+          <p class="dim-sub">工作、出国等其他路径的评估</p>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <p class="q-text"><span class="q-num">13</span>你已有满意的工作 offer 或明确的创业计划？<span class="q-note">（反向题）</span></p>
+        <div class="options" data-name="E1" data-reverse="true">
+          <button type="button" class="opt" data-val="1">完全没有</button>
+          <button type="button" class="opt" data-val="2">不太理想</button>
+          <button type="button" class="opt" data-val="3">有但一般</button>
+          <button type="button" class="opt" data-val="4">比较满意</button>
+          <button type="button" class="opt" data-val="5">非常满意</button>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <p class="q-text"><span class="q-num">14</span>出国留学对你来说是可行的替代方案吗？<span class="q-note">（反向题）</span></p>
+        <div class="options" data-name="E2" data-reverse="true">
+          <button type="button" class="opt" data-val="1">完全不可行</button>
+          <button type="button" class="opt" data-val="2">基本不行</button>
+          <button type="button" class="opt" data-val="3">有可能</button>
+          <button type="button" class="opt" data-val="4">比较可行</button>
+          <button type="button" class="opt" data-val="5">完全可行</button>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <p class="q-text"><span class="q-num">15</span>如果放弃考研，你的职业发展会明显受阻吗？</p>
+        <div class="options" data-name="E3">
+          <button type="button" class="opt" data-val="1">完全不会</button>
+          <button type="button" class="opt" data-val="2">影响不大</button>
+          <button type="button" class="opt" data-val="3">有些影响</button>
+          <button type="button" class="opt" data-val="4">影响较大</button>
+          <button type="button" class="opt" data-val="5">严重受阻</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 维度 F ── -->
+    <section class="dim-section" data-dim="F">
+      <div class="dim-header">
+        <span class="dim-tag">F</span>
+        <div>
+          <h2 class="dim-title">考研动机</h2>
+          <p class="dim-sub">是什么在驱动你考研这个想法</p>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <p class="q-text"><span class="q-num">16</span>你考研的核心驱动是学术追求/科研理想，而非外部压力？</p>
+        <div class="options" data-name="F1">
+          <button type="button" class="opt" data-val="1">完全是外压</button>
+          <button type="button" class="opt" data-val="2">偏外压</button>
+          <button type="button" class="opt" data-val="3">各半</button>
+          <button type="button" class="opt" data-val="4">偏内驱</button>
+          <button type="button" class="opt" data-val="5">纯内驱</button>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <p class="q-text"><span class="q-num">17</span>研究生学历对你的目标（大厂/体制内/学术机构）是明确加分项？</p>
+        <div class="options" data-name="F2">
+          <button type="button" class="opt" data-val="1">完全不是</button>
+          <button type="button" class="opt" data-val="2">帮助不大</button>
+          <button type="button" class="opt" data-val="3">有一定帮助</button>
+          <button type="button" class="opt" data-val="4">明显加分</button>
+          <button type="button" class="opt" data-val="5">核心门槛</button>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <p class="q-text"><span class="q-num">18</span>你对本专业有深厚热爱，愿意继续深耕而非转行？</p>
+        <div class="options" data-name="F3">
+          <button type="button" class="opt" data-val="1">想转行</button>
+          <button type="button" class="opt" data-val="2">偏向转行</button>
+          <button type="button" class="opt" data-val="3">无所谓</button>
+          <button type="button" class="opt" data-val="4">偏向深耕</button>
+          <button type="button" class="opt" data-val="5">热爱深耕</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 提交 -->
+    <div class="submit-area">
+      <div class="progress-bar-wrap">
+        <div class="progress-bar" id="progressBar"></div>
+        <span class="progress-text" id="progressText">0 / 18 已完成</span>
+      </div>
+      <button type="submit" class="submit-btn" id="submitBtn" disabled>
+        <span>生成我的分析报告</span>
+        <span class="submit-arrow">→</span>
+      </button>
+      <p class="submit-note">请完成全部 18 题后提交</p>
+    </div>
+
+  </form>
+</main>
+
+<!-- ══════════════════════════════
+     RESULT PAGE
+══════════════════════════════ -->
+<div class="result-page hidden" id="resultPage">
+
+  <!-- 结论横幅 -->
+  <div class="verdict-banner" id="verdictBanner">
+    <div class="container">
+      <div class="verdict-eyebrow">YOUR RESULT</div>
+      <div class="verdict-score-wrap">
+        <div class="verdict-score" id="verdictScore">--</div>
+        <div class="verdict-score-max">/ 100</div>
+      </div>
+      <h2 class="verdict-title" id="verdictTitle">--</h2>
+      <p class="verdict-sub" id="verdictSub">--</p>
+      <div class="verdict-motive" id="verdictMotive"></div>
+    </div>
+  </div>
+
+  <!-- 雷达图 + 维度详解 -->
+  <div class="result-body container">
+
+    <div class="radar-wrap">
+      <h3 class="section-label">六维评估图</h3>
+      <canvas id="radarChart"></canvas>
+    </div>
+
+    <div class="dims-detail" id="dimsDetail">
+      <h3 class="section-label">维度详解</h3>
+      <!-- JS 动态插入 -->
+    </div>
+
+  </div>
+
+  <!-- 个性化建议 -->
+  <div class="advice-section container" id="adviceSection">
+    <h3 class="section-label">给你的建议</h3>
+    <div class="advice-list" id="adviceList">
+      <!-- JS 动态插入 -->
+    </div>
+  </div>
+
+  <!-- 重新测试 -->
+  <div class="retry-area container">
+    <button class="retry-btn" id="retryBtn">← 重新作答</button>
+    <p class="retry-note">结果仅供参考，最终决策取决于你自己 ♥</p>
+  </div>
+
+</div>
+
+<!-- footer -->
+<footer class="site-footer">
+  <span>VIBE CODING PROJECT · 七宝</span>
+  <span>数据仅用于本地计算，不上传任何服务器</span>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
